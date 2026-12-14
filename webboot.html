@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+  <body>
+    <div id="page1" class="w3-container pageIndex" style="display: none">
+ <?!= include('login'); ?>
+</div>
+<div id="page2" class="w3-container pageIndex" style="display: none">
+ <?!= include('home'); ?>
+</div>
+// <div id="result" style="background-color: green"></div>
+<script>
+function openPage(pageNum) {
+  var i;
+  var x = document.getElementsByClassName("pageIndex");
+  for (i = 0; i < x.length; i++) {
+    x[i].style.display = "none";
+  }
+  document.getElementById(pageNum).style.display = "block";
+  
+}
+
+function verificarLocalStorage() {
+  var teste = localStorage.getItem("logado");
+  if (localStorage.getItem("logado") === null) {
+    console.log("não existe");
+    document.getElementById("result").innerHTML = "Não está na localStorage..."; // Não está na localStorage
+    openPage("page1");
+  } else {
+    if (teste === "SIM") {
+      document.getElementById("result").innerHTML = "ta lá sim...";
+      console.log("ESTA LOGADO");
+      openPage("page2");
+    } else {
+      console.log("NAO TA LOGADO");
+      openPage("page1");
+    }
+  }
+}
+
+window.onload = verificarLogin();
+
+
+
+function verificarLogin() {
+  var logado = localStorage.getItem('logado');
+  var nome = localStorage.getItem('nome');
+  var email = localStorage.getItem('email');
+
+  if (logado === "true" && nome && email) {
+    // Coloca as variáveis em um array
+    var dadosUsuario = [logado, nome, email];
+    // Direciona o usuário
+    google.script.run.withSuccessHandler( (scriptURL) => {
+                  console.log(scriptURL);
+                  
+                window.location.href = scriptURL
+                }).qualCaminhoTomar(dadosUsuario);
+  } else {
+    // Se as variáveis não existirem ou o usuário não estiver logado, direciona para a página de login
+    google.script.run.withSuccessHandler( (scriptURL) => {
+                  console.log(scriptURL);
+                window.location.href = scriptURL
+                }).qualCaminhoTomar(dadosUsuario);
+  }
+}
+
+</script>
+  </body>
+</html>
